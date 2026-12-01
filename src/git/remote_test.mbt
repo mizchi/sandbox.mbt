@@ -41,10 +41,10 @@ test "build_receive_pack_body" {
 
   // Should contain PACK at the end
   let pack_start = body.length() - 4
-  inspect(body[pack_start], content="b'\\x50'") // 'P'
-  inspect(body[pack_start + 1], content="b'\\x41'") // 'A'
-  inspect(body[pack_start + 2], content="b'\\x43'") // 'C'
-  inspect(body[pack_start + 3], content="b'\\x4B'") // 'K'
+  assert_eq(body[pack_start], b'\x50') // 'P'
+  assert_eq(body[pack_start + 1], b'\x41') // 'A'
+  assert_eq(body[pack_start + 2], b'\x43') // 'C'
+  assert_eq(body[pack_start + 3], b'\x4B') // 'K'
 }
 
 ///|

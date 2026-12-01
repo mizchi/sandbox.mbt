@@ -50,7 +50,7 @@ test "packfile parse: trailer mismatch" {
   let tampered = Bytes::from_array(
     FixedArray::makei(bytes.length(), fn(i) { bytes[i] }),
   )
-  let result = try? parse_packfile(tampered)
+  let result = (try Ok(parse_packfile(tampered)) catch { error => Err(error) })
   match result {
     Err(GitError::HashMismatch(_, _)) => ()
     _ => assert_true(false)

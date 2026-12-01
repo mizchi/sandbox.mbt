@@ -20,6 +20,9 @@ pub(all) suberror FsError {
 } derive(Show, Eq)
 
 ///|
+pub extend FsError with Show::{to_string}
+
+///|
 /// In-memory filesystem
 pub struct Fs {
   entries : Map[String, FsEntry]

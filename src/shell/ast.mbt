@@ -17,6 +17,9 @@ pub(all) enum Word {
 } derive(Debug)
 
 ///|
+pub extend Word with Show::{output}
+
+///|
 pub impl Show for Word with fn output(self, logger) {
   match self {
     Literal(s) => logger.write_string("Literal(\{s})")
@@ -179,6 +182,9 @@ pub(all) enum Ast {
   // Empty command (no-op)
   Empty
 }
+
+///|
+pub extend Ast with Show::{output}
 
 ///|
 pub impl Show for Ast with fn output(self, logger) {

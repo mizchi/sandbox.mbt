@@ -58,6 +58,30 @@ fn OverlayFs::in_overlay(self : OverlayFs, path : String) -> Bool {
 // ============ FileSystem Implementation ============
 
 ///|
+pub extend OverlayFs with FileSystem::{
+  exists,
+  is_dir,
+  is_file,
+  is_symlink,
+  resolve_path,
+  read_file,
+  write_file,
+  read_string,
+  write_string,
+  truncate,
+  size,
+  remove,
+  mkdir,
+  mkdir_p,
+  rmdir,
+  readdir,
+  symlink,
+  read_link,
+  rename,
+  stat,
+}
+
+///|
 pub impl FileSystem for OverlayFs with exists(self, path) {
   if self.is_whiteout(path) {
     false
