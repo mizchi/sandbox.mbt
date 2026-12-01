@@ -30,8 +30,8 @@ test "zlib round trip simple" {
   let compressed = zlib_compress_stored(data)
   let decompressed = zlib_decompress_stored(compressed)
   inspect(decompressed.length(), content="5")
-  inspect(decompressed[0], content="b'\\x68'")
-  inspect(decompressed[4], content="b'\\x6F'")
+  assert_eq(decompressed[0], b'\x68')
+  assert_eq(decompressed[4], b'\x6F')
 }
 
 ///|
@@ -60,22 +60,22 @@ test "zlib header format" {
   let compressed = zlib_compress_stored(data)
 
   // Check zlib header
-  inspect(compressed[0], content="b'\\x78'") // CMF
-  inspect(compressed[1], content="b'\\x01'") // FLG
+  assert_eq(compressed[0], b'\x78') // CMF
+  assert_eq(compressed[1], b'\x01') // FLG
 
   // Check BFINAL=1 (stored block, final)
-  inspect(compressed[2], content="b'\\x01'")
+  assert_eq(compressed[2], b'\x01')
 
   // Check LEN=1 (little-endian)
-  inspect(compressed[3], content="b'\\x01'")
-  inspect(compressed[4], content="b'\\x00'")
+  assert_eq(compressed[3], b'\x01')
+  assert_eq(compressed[4], b'\x00')
 
   // Check NLEN=0xfffe
-  inspect(compressed[5], content="b'\\xFE'")
-  inspect(compressed[6], content="b'\\xFF'")
+  assert_eq(compressed[5], b'\xFE')
+  assert_eq(compressed[6], b'\xFF')
 
   // Check data
-  inspect(compressed[7], content="b'\\x78'") // 'x'
+  assert_eq(compressed[7], b'\x78') // 'x'
 }
 
 ///|
@@ -116,8 +116,8 @@ test "zlib decompress deflate" {
   )
   let decompressed = zlib_decompress(compressed)
   inspect(decompressed.length(), content="5")
-  inspect(decompressed[0], content="b'\\x68'")
-  inspect(decompressed[4], content="b'\\x6F'")
+  assert_eq(decompressed[0], b'\x68')
+  assert_eq(decompressed[4], b'\x6F')
 }
 
 ///|

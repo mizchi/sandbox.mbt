@@ -48,6 +48,21 @@ fn convert_permission_error(e : PermissionDenied) -> IOError {
 // ============ Filesystem implementation with permission checks ============
 
 ///|
+pub extend SandboxedBackend with Filesystem::{
+  open,
+  read,
+  write,
+  close,
+  stat,
+  exists,
+  mkdir,
+  readdir,
+  unlink,
+  rename,
+  realpath,
+}
+
+///|
 pub impl Filesystem for SandboxedBackend with open(self, path, flags) {
   let abs_path = self.inner.resolve_path(path)
 
@@ -162,6 +177,22 @@ fn convert_permission_to_process_error(e : PermissionDenied) -> ProcessError {
 }
 
 ///|
+pub extend SandboxedBackend with ProcessManager::{
+  spawn,
+  wait,
+  try_wait,
+  kill,
+  current_pid,
+  read_stdout,
+  read_stderr,
+  write_stdin,
+  read_stdout_bytes,
+  read_stderr_bytes,
+  write_stdin_bytes,
+  close_stdin,
+}
+
+///|
 pub impl ProcessManager for SandboxedBackend with spawn(self, cmd) {
   self.permissions.check_run(cmd.program) catch {
     e => raise convert_permission_to_process_error(e)
@@ -240,6 +271,18 @@ fn convert_permission_to_network_error(e : PermissionDenied) -> NetworkError {
 }
 
 ///|
+pub extend SandboxedBackend with Network::{
+  tcp_connect,
+  tcp_read,
+  tcp_write,
+  tcp_close,
+  tcp_listen,
+  tcp_accept,
+  tcp_listener_close,
+  resolve,
+}
+
+///|
 pub impl Network for SandboxedBackend with tcp_connect(self, addr) {
   let host = "\{addr.host}:\{addr.port}"
   self.permissions.check_net(host) catch {
@@ -291,6 +334,16 @@ pub impl Network for SandboxedBackend with resolve(self, host) {
 }
 
 // ============ Environment implementation ============
+
+///|
+pub extend SandboxedBackend with Environment::{
+  get_env,
+  set_env,
+  env_vars,
+  args,
+  cwd,
+  chdir,
+}
 
 ///|
 pub impl Environment for SandboxedBackend with get_env(self, name) {

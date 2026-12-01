@@ -74,9 +74,9 @@ test "packfile fixture: oracle_delta.pack" {
 ///|
 test "packfile fixture: oracle_thin.pack (missing base)" {
   let packfile = load_fixture("oracle_thin.pack", oracle_thin_hex)
-  let result : Result[Array[PackObject], GitError] = try? parse_packfile(
+  let result : Result[Array[PackObject], GitError] = (try Ok(parse_packfile(
     packfile,
-  )
+  )) catch { error => Err(error) })
   match result {
     Err(GitError::PackfileError(_)) => ()
     _ => assert_true(false)

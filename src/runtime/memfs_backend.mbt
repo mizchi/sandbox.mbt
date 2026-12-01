@@ -162,6 +162,21 @@ fn convert_memfs_error(e : @fs.FsError) -> IOError {
 // ============ Filesystem implementation ============
 
 ///|
+pub extend MemfsBackend with Filesystem::{
+  open,
+  read,
+  write,
+  close,
+  stat,
+  exists,
+  mkdir,
+  readdir,
+  unlink,
+  rename,
+  realpath,
+}
+
+///|
 pub impl Filesystem for MemfsBackend with open(self, path, flags) {
   let abs_path = self.resolve_path(path)
   let exists = self.fs.exists(abs_path)
@@ -377,6 +392,22 @@ fn create_process_io(cmd : Command) -> ProcessIO {
 }
 
 ///|
+pub extend MemfsBackend with ProcessManager::{
+  spawn,
+  wait,
+  try_wait,
+  kill,
+  current_pid,
+  read_stdout,
+  read_stderr,
+  write_stdin,
+  read_stdout_bytes,
+  read_stderr_bytes,
+  write_stdin_bytes,
+  close_stdin,
+}
+
+///|
 pub impl ProcessManager for MemfsBackend with spawn(self, cmd) {
   match self.registry.get(cmd.program) {
     Some(handler) => {
@@ -511,6 +542,18 @@ pub impl ProcessManager for MemfsBackend with close_stdin(self, pid) {
 // ============ Network implementation (stub) ============
 
 ///|
+pub extend MemfsBackend with Network::{
+  tcp_connect,
+  tcp_read,
+  tcp_write,
+  tcp_close,
+  tcp_listen,
+  tcp_accept,
+  tcp_listener_close,
+  resolve,
+}
+
+///|
 pub impl Network for MemfsBackend with tcp_connect(_self, addr) {
   raise NetworkError::Other("Network not supported in memfs mode: \{addr}")
 }
@@ -551,6 +594,16 @@ pub impl Network for MemfsBackend with resolve(_self, host) {
 }
 
 // ============ Environment implementation ============
+
+///|
+pub extend MemfsBackend with Environment::{
+  get_env,
+  set_env,
+  env_vars,
+  args,
+  cwd,
+  chdir,
+}
 
 ///|
 pub impl Environment for MemfsBackend with get_env(self, name) {

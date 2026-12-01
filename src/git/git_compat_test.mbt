@@ -144,8 +144,8 @@ test "git compat: zlib header" {
   let compressed = @zlib.zlib_compress_stored(data)
 
   // Zlib header: 0x78 0x01 (deflate, fastest)
-  inspect(compressed[0], content="b'\\x78'")
-  inspect(compressed[1], content="b'\\x01'")
+  assert_eq(compressed[0], b'\x78')
+  assert_eq(compressed[1], b'\x01')
 }
 
 // =============================================================================
@@ -158,22 +158,22 @@ test "git compat: packfile header" {
   let packfile = create_blob_packfile(content)
 
   // Magic: "PACK"
-  inspect(packfile[0], content="b'\\x50'") // 'P'
-  inspect(packfile[1], content="b'\\x41'") // 'A'
-  inspect(packfile[2], content="b'\\x43'") // 'C'
-  inspect(packfile[3], content="b'\\x4B'") // 'K'
+  assert_eq(packfile[0], b'\x50') // 'P'
+  assert_eq(packfile[1], b'\x41') // 'A'
+  assert_eq(packfile[2], b'\x43') // 'C'
+  assert_eq(packfile[3], b'\x4B') // 'K'
 
   // Version: 2 (big-endian)
-  inspect(packfile[4], content="b'\\x00'")
-  inspect(packfile[5], content="b'\\x00'")
-  inspect(packfile[6], content="b'\\x00'")
-  inspect(packfile[7], content="b'\\x02'")
+  assert_eq(packfile[4], b'\x00')
+  assert_eq(packfile[5], b'\x00')
+  assert_eq(packfile[6], b'\x00')
+  assert_eq(packfile[7], b'\x02')
 
   // Object count: 1 (big-endian)
-  inspect(packfile[8], content="b'\\x00'")
-  inspect(packfile[9], content="b'\\x00'")
-  inspect(packfile[10], content="b'\\x00'")
-  inspect(packfile[11], content="b'\\x01'")
+  assert_eq(packfile[8], b'\x00')
+  assert_eq(packfile[9], b'\x00')
+  assert_eq(packfile[10], b'\x00')
+  assert_eq(packfile[11], b'\x01')
 }
 
 ///|
@@ -193,10 +193,10 @@ test "git compat: packfile with 3 objects" {
   let (_, packfile) = create_commit_packfile(blob_content, "hello.txt", commit)
 
   // Object count should be 3 (blob, tree, commit)
-  inspect(packfile[8], content="b'\\x00'")
-  inspect(packfile[9], content="b'\\x00'")
-  inspect(packfile[10], content="b'\\x00'")
-  inspect(packfile[11], content="b'\\x03'")
+  assert_eq(packfile[8], b'\x00')
+  assert_eq(packfile[9], b'\x00')
+  assert_eq(packfile[10], b'\x00')
+  assert_eq(packfile[11], b'\x03')
 }
 
 // =============================================================================
@@ -208,11 +208,11 @@ test "git compat: pktline encode" {
   // "hello\n" with 4-byte length prefix
   // Length = 6 + 4 = 10 = 0x000a
   let encoded = pktline_encode("hello\n")
-  inspect(encoded[0], content="b'\\x30'") // '0'
-  inspect(encoded[1], content="b'\\x30'") // '0'
-  inspect(encoded[2], content="b'\\x30'") // '0'
-  inspect(encoded[3], content="b'\\x61'") // 'a'
-  inspect(encoded[4], content="b'\\x68'") // 'h'
+  assert_eq(encoded[0], b'\x30') // '0'
+  assert_eq(encoded[1], b'\x30') // '0'
+  assert_eq(encoded[2], b'\x30') // '0'
+  assert_eq(encoded[3], b'\x61') // 'a'
+  assert_eq(encoded[4], b'\x68') // 'h'
 }
 
 ///|
@@ -220,10 +220,10 @@ test "git compat: pktline flush" {
   // Flush packet: 0000
   let flush = pktline_flush()
   inspect(flush.length(), content="4")
-  inspect(flush[0], content="b'\\x30'")
-  inspect(flush[1], content="b'\\x30'")
-  inspect(flush[2], content="b'\\x30'")
-  inspect(flush[3], content="b'\\x30'")
+  assert_eq(flush[0], b'\x30')
+  assert_eq(flush[1], b'\x30')
+  assert_eq(flush[2], b'\x30')
+  assert_eq(flush[3], b'\x30')
 }
 
 ///|
@@ -231,10 +231,10 @@ test "git compat: pktline delim" {
   // Delimiter packet: 0001
   let delim = pktline_delim()
   inspect(delim.length(), content="4")
-  inspect(delim[0], content="b'\\x30'")
-  inspect(delim[1], content="b'\\x30'")
-  inspect(delim[2], content="b'\\x30'")
-  inspect(delim[3], content="b'\\x31'")
+  assert_eq(delim[0], b'\x30')
+  assert_eq(delim[1], b'\x30')
+  assert_eq(delim[2], b'\x30')
+  assert_eq(delim[3], b'\x31')
 }
 
 // =============================================================================

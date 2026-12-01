@@ -99,6 +99,9 @@ pub fn TimerPollable::is_ready(self : TimerPollable) -> Bool {
 // Implement Waitable for TimerPollable
 
 ///|
+extend TimerPollable with Waitable::{set_waiter}
+
+///|
 pub impl Waitable for TimerPollable with is_ready(self) {
   self.is_ready()
 }

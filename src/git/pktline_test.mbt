@@ -3,32 +3,32 @@
 test "pktline encode simple" {
   let encoded = pktline_encode("hello\n")
   // Length = 6 + 4 = 10 = 0x000a
-  inspect(encoded[0], content="b'\\x30'") // '0'
-  inspect(encoded[1], content="b'\\x30'") // '0'
-  inspect(encoded[2], content="b'\\x30'") // '0'
-  inspect(encoded[3], content="b'\\x61'") // 'a'
-  inspect(encoded[4], content="b'\\x68'") // 'h'
-  inspect(encoded[9], content="b'\\x0A'") // '\n'
+  assert_eq(encoded[0], b'\x30') // '0'
+  assert_eq(encoded[1], b'\x30') // '0'
+  assert_eq(encoded[2], b'\x30') // '0'
+  assert_eq(encoded[3], b'\x61') // 'a'
+  assert_eq(encoded[4], b'\x68') // 'h'
+  assert_eq(encoded[9], b'\x0A') // '\n'
 }
 
 ///|
 test "pktline flush" {
   let flush = pktline_flush()
   inspect(flush.length(), content="4")
-  inspect(flush[0], content="b'\\x30'")
-  inspect(flush[1], content="b'\\x30'")
-  inspect(flush[2], content="b'\\x30'")
-  inspect(flush[3], content="b'\\x30'")
+  assert_eq(flush[0], b'\x30')
+  assert_eq(flush[1], b'\x30')
+  assert_eq(flush[2], b'\x30')
+  assert_eq(flush[3], b'\x30')
 }
 
 ///|
 test "pktline delim" {
   let delim = pktline_delim()
   inspect(delim.length(), content="4")
-  inspect(delim[0], content="b'\\x30'")
-  inspect(delim[1], content="b'\\x30'")
-  inspect(delim[2], content="b'\\x30'")
-  inspect(delim[3], content="b'\\x31'")
+  assert_eq(delim[0], b'\x30')
+  assert_eq(delim[1], b'\x30')
+  assert_eq(delim[2], b'\x30')
+  assert_eq(delim[3], b'\x31')
 }
 
 ///|
@@ -114,11 +114,11 @@ test "pktline encode bytes" {
   let data = Bytes::from_array([b'\x00', b'\x01', b'\x02'])
   let encoded = pktline_encode_bytes(data)
   // Length = 3 + 4 = 7 = 0x0007
-  inspect(encoded[0], content="b'\\x30'")
-  inspect(encoded[1], content="b'\\x30'")
-  inspect(encoded[2], content="b'\\x30'")
-  inspect(encoded[3], content="b'\\x37'") // '7'
-  inspect(encoded[4], content="b'\\x00'")
-  inspect(encoded[5], content="b'\\x01'")
-  inspect(encoded[6], content="b'\\x02'")
+  assert_eq(encoded[0], b'\x30')
+  assert_eq(encoded[1], b'\x30')
+  assert_eq(encoded[2], b'\x30')
+  assert_eq(encoded[3], b'\x37') // '7'
+  assert_eq(encoded[4], b'\x00')
+  assert_eq(encoded[5], b'\x01')
+  assert_eq(encoded[6], b'\x02')
 }
